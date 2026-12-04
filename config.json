@@ -1,0 +1,262 @@
+{
+  "teams": [
+    {
+      "key": "okc",
+      "name": "Oklahoma City Thunder",
+      "short": "Thunder",
+      "espnId": 25,
+      "conference": "Western Conference",
+      "news": "\"Oklahoma City Thunder\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/thunder",
+      "shop": "https://www.nbastore.eu/oklahoma-city-thunder/t-25920710+z-880821-1731662351",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "min",
+      "name": "Minnesota Timberwolves",
+      "short": "Wolves",
+      "espnId": 16,
+      "conference": "Western Conference",
+      "news": "\"Minnesota Timberwolves\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/timberwolves",
+      "shop": "https://www.nbastore.eu/minnesota-timberwolves/t-36817417+z-9628361-630200030",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "den",
+      "name": "Denver Nuggets",
+      "short": "Nuggets",
+      "espnId": 7,
+      "conference": "Western Conference",
+      "news": "\"Denver Nuggets\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/nuggets",
+      "shop": "https://www.nbastore.eu/denver-nuggets/t-36709537+z-9818217-2061726982",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "chi",
+      "name": "Chicago Bulls",
+      "short": "Bulls",
+      "espnId": 4,
+      "conference": "Eastern Conference",
+      "news": "\"Chicago Bulls\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/bulls",
+      "shop": "https://www.nbastore.eu/chicago-bulls/t-70255189+z-849802-2710025869",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "par",
+      "name": "Paris Basketball",
+      "short": "Paris",
+      "s365": 55269,
+      "comps": [
+        38,
+        569
+      ],
+      "news": "\"Paris Basketball\"",
+      "lang": "fr",
+      "site": "https://parisbasketball.com/",
+      "shop": "https://boutique.parisbasketball.com/",
+      "shopLabel": "Boutique"
+    },
+    {
+      "key": "asv",
+      "name": "LDLC ASVEL",
+      "short": "ASVEL",
+      "s365": 543,
+      "comps": [
+        38,
+        569
+      ],
+      "news": "ASVEL basket",
+      "lang": "fr",
+      "site": "https://www.ldlcasvel.com/",
+      "shop": "https://boutique.ldlcasvel.com/en/",
+      "shopLabel": "Boutique"
+    },
+    {
+      "key": "ham",
+      "name": "Veolia Towers Hamburg",
+      "short": "Towers",
+      "s365": 21207,
+      "comps": [
+        27
+      ],
+      "news": "\"Towers Hamburg\"",
+      "lang": "de",
+      "site": "https://www.hamburgtowers.de/",
+      "shop": "https://shop.hamburgtowers.de/",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "ros",
+      "name": "Rostock Seawolves",
+      "short": "Seawolves",
+      "s365": 21208,
+      "comps": [
+        27,
+        329
+      ],
+      "news": "\"Rostock Seawolves\"",
+      "lang": "de",
+      "site": "https://www.seawolves.de/",
+      "shop": "https://www.seawolves-fanshop.de/seawolves/",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "wed",
+      "name": "SC Rist Wedel",
+      "short": "Wedel",
+      "bbl2": {
+        "team": 539,
+        "match": "wedel",
+        "schedule": "spielplaene-prob",
+        "table": "tabelle-prob-nord",
+        "label": "ProB Nord"
+      },
+      "news": "\"Rist Wedel\"",
+      "lang": "de",
+      "logo": "custom/wedel.png",
+      "site": "https://www.scrist.de/",
+      "shop": "https://www.peakzone.de/club-shop/sc-rist-wedel/",
+      "shopLabel": "Onlineshop"
+    },
+    {
+      "key": "itz",
+      "name": "Itzehoe Eagles",
+      "short": "Eagles",
+      "logo": "https://www.eagles-basketball.de/templates/yootheme/cache/7f/logo_555_Itzehoe_Eagles-7f935b9b.png",
+      "bbl2": {
+        "team": 555,
+        "match": "itzehoe",
+        "schedule": "spielplaene-prob",
+        "table": "tabelle-prob-nord",
+        "label": "ProB Nord"
+      },
+      "news": "\"Itzehoe Eagles\"",
+      "lang": "de",
+      "site": "https://www.eagles-basketball.de/",
+      "shop": "https://www.eagles-basketball.de/index.php/proa-team/fanshop",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "sic",
+      "name": "Sichuan Blue Whales",
+      "short": "Sichuan",
+      "s365": 17561,
+      "comps": [
+        5911
+      ],
+      "news": "Sichuan Blue Whales basketball",
+      "lang": "en-US",
+      "site": "https://www.cbaleague.com/",
+      "siteLabel": "CBA (Liga)"
+    },
+    {
+      "key": "sha",
+      "name": "Shandong Hi-Speed Kirin",
+      "short": "Shandong",
+      "s365": 17567,
+      "comps": [
+        5911
+      ],
+      "news": "Shandong Kirin basketball",
+      "lang": "en-US",
+      "logo": "custom/shandong.png",
+      "site": "https://www.cbaleague.com/",
+      "siteLabel": "CBA (Liga)"
+    },
+    {
+      "key": "cal",
+      "name": "Calgary Surge",
+      "short": "Surge",
+      "s365": 75442,
+      "comps": [
+        7904
+      ],
+      "news": "\"Calgary Surge\"",
+      "lang": "en-CA",
+      "site": "https://www.calgarysurge.ca/",
+      "shop": "https://www.calgarysurgeshop.ca/",
+      "shopLabel": "Team Store"
+    },
+    {
+      "key": "win",
+      "name": "Winnipeg Sea Bears",
+      "short": "Sea Bears",
+      "s365": 75450,
+      "comps": [
+        7904
+      ],
+      "news": "\"Winnipeg Sea Bears\"",
+      "lang": "en-CA",
+      "site": "https://www.seabears.ca/",
+      "shop": "https://truenorthshop.com/pages/sea-bears",
+      "shopLabel": "Shop"
+    },
+    {
+      "key": "tas",
+      "name": "Tasmania JackJumpers",
+      "short": "JackJumpers",
+      "s365": 69016,
+      "comps": [
+        5486
+      ],
+      "news": "\"JackJumpers\"",
+      "lang": "en-AU",
+      "site": "https://www.jackjumpers.com.au/",
+      "shop": "https://shop.jackjumpers.com.au/",
+      "shopLabel": "Shop"
+    },
+    {
+      "key": "nzb",
+      "name": "New Zealand Breakers",
+      "short": "Breakers",
+      "s365": 12003,
+      "comps": [
+        5486
+      ],
+      "news": "\"NZ Breakers\" OR \"New Zealand Breakers\"",
+      "lang": "en-AU",
+      "site": "https://www.nzbreakers.basketball/",
+      "shop": "https://shop.nzbreakers.basketball/",
+      "shopLabel": "Shop"
+    }
+  ],
+  "competitions": {
+    "569": "EuroLeague",
+    "38": "Betclic Élite",
+    "27": "BBL",
+    "5911": "CBA",
+    "7904": "CEBL",
+    "5486": "NBL",
+    "329": "EuroCup"
+  },
+  "logoOverride": {
+    "_info": "365Scores-Team-ID -> Logo-URL. CBA: offizielle Logos von cbaleague.com (Saison 2026/27)",
+    "14007": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29115_300.png",
+    "17572": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29129_300.png",
+    "17564": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29125_300.png",
+    "22817": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29136_300.png",
+    "17562": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29132_300.png",
+    "17566": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29128_300.png",
+    "17558": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29140_300.png",
+    "17559": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29134_300.png",
+    "17563": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29139_300.png",
+    "17557": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29124_300.png",
+    "17573": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29137_300.png",
+    "17568": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29117_300.png",
+    "28465": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29131_300.png",
+    "17569": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29135_300.png",
+    "17565": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29118_300.png",
+    "17567": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29130_300.png",
+    "23026": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29133_300.png",
+    "17570": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29138_300.png",
+    "17561": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29127_300.png",
+    "72120": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/100074683_300.png"
+  }
+}
