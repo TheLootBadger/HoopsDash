@@ -1,0 +1,78 @@
+# Hoops Desk: holt alle 30 Minuten neue Daten und veroeffentlicht die Seite auf GitHub Pages.
+name: Update data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hoops-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pillow installieren (fuer Teamfarben aus Logos)
+        run: pip install pillow
+
+      - name: Zwischenstand laden
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            work
+            public/logos
+          key: hoops-${{ github.run_id }}
+          restore-keys: hoops-
+
+      - name: Daten abrufen
+        env:
+          FORCE: ${{ github.event_name != 'schedule' && '1' || '' }}
+        run: python fetch.py
+
+      - name: Zwischenstand speichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work
+            public/logos
+          key: hoops-${{ github.run_id }}
+
+      # GitHub pausiert Zeitplaene in Repositories ohne Aktivitaet nach 60 Tagen.
+      # Einmal pro Tag (erster Lauf nach Mitternacht UTC) ein leerer Commit haelt den Zeitplan aktiv.
+      - name: Keepalive
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%H)" = "00" ] && [ "$(date -u +%M)" -lt 30 ]; then
+            git config user.name "hoopsdesk-bot"
+            git config user.email "hoopsdesk-bot@users.noreply.github.com"
+            git commit --allow-empty -m "keepalive $(date -u +%F)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
