@@ -253,7 +253,9 @@
       "news": "Basketball Nationalmannschaft Herren DBB",
       "lang": "de-DE",
       "site": "https://www.basketball-bund.de/",
-      "siteLabel": "DBB"
+      "siteLabel": "DBB",
+      "shop": "https://www.decathlon.de/brands/peak",
+      "shopLabel": "PEAK (Ausrüster)"
     },
     {
       "key": "gerw",
@@ -266,7 +268,9 @@
       "news": "Basketball Nationalmannschaft Damen DBB",
       "lang": "de-DE",
       "site": "https://www.basketball-bund.de/",
-      "siteLabel": "DBB"
+      "siteLabel": "DBB",
+      "shop": "https://www.decathlon.de/brands/peak",
+      "shopLabel": "PEAK (Ausrüster)"
     },
     {
       "key": "nyl",
@@ -280,7 +284,9 @@
       "news": "\"New York Liberty\" Sabally Fiebich",
       "lang": "en-US",
       "site": "https://liberty.wnba.com/",
-      "siteLabel": "Website"
+      "siteLabel": "Website",
+      "shop": "https://wnbastore.nba.com/new-york-liberty/jerseys/t-36098033+d-6772392938+z-90-1991923151",
+      "shopLabel": "WNBA Store (US)"
     },
     {
       "key": "tor",
@@ -294,7 +300,9 @@
       "news": "\"Toronto Tempo\" WNBA",
       "lang": "en-US",
       "site": "https://tempo.wnba.com/",
-      "siteLabel": "Website"
+      "siteLabel": "Website",
+      "shop": "https://wnbastore.nba.com/toronto-tempo/expansion-teams/t-2758797995+c-9074346600+z-9-689094159",
+      "shopLabel": "WNBA Store (US)"
     },
     {
       "key": "por",
@@ -308,7 +316,9 @@
       "news": "\"Portland Fire\" WNBA",
       "lang": "en-US",
       "site": "https://fire.wnba.com/",
-      "siteLabel": "Website"
+      "siteLabel": "Website",
+      "shop": "https://portlandfireteamshop.com/",
+      "shopLabel": "Team Shop (US)"
     },
     {
       "key": "tasw",
@@ -321,7 +331,11 @@
         "label": "WNBL"
       },
       "news": "\"Tasmania Jewels\"",
-      "lang": "en-AU"
+      "lang": "en-AU",
+      "site": "https://tasmaniajewels.com.au/",
+      "siteLabel": "Website",
+      "shop": "https://wnblstore.com.au/collections/tasmania-jewels",
+      "shopLabel": "WNBL Store"
     },
     {
       "key": "sicw",
@@ -817,17 +831,193 @@
   },
   "rosters": {
     "ger": {
-      "note": "Kader und Vereine automatisch von 365Scores. 'clubs' nur als Ersatz, wenn 365 keinen Verein kennt.",
-      "clubs": {}
+      "auto365": true,
+      "pool": [
+        {
+          "s365": 53421,
+          "name": "Dennis Schröder"
+        },
+        {
+          "s365": 90176,
+          "name": "Franz Wagner"
+        },
+        {
+          "s365": 64170,
+          "name": "Moritz Wagner"
+        },
+        {
+          "s365": 89763,
+          "name": "Tristan da Silva"
+        },
+        {
+          "s365": 53320,
+          "name": "Daniel Theis"
+        },
+        {
+          "s365": 64168,
+          "name": "Isaac Bonga"
+        },
+        {
+          "s365": 88518,
+          "name": "David Krämer"
+        },
+        {
+          "s365": 53170,
+          "name": "Maodo Lo"
+        },
+        {
+          "s365": 69979,
+          "name": "Johannes Thiemann"
+        },
+        {
+          "s365": 69978,
+          "name": "Andreas Obst"
+        },
+        {
+          "s365": 102987,
+          "name": "Oscar da Silva"
+        },
+        {
+          "s365": 97392,
+          "name": "Justus Hollatz"
+        },
+        {
+          "s365": 145233,
+          "name": "Kostja Mushidi"
+        },
+        {
+          "s365": 53177,
+          "name": "Louis Olinde"
+        },
+        {
+          "s365": 182637,
+          "name": "Nicholas Tischler"
+        },
+        {
+          "s365": 145167,
+          "name": "Brandon Tischler"
+        },
+        {
+          "s365": 157690,
+          "name": "Kay Bruhnke"
+        },
+        {
+          "s365": 70950,
+          "name": "Malte Delow"
+        },
+        {
+          "s365": 70951,
+          "name": "Jonas Mattisseck"
+        },
+        {
+          "s365": 147704,
+          "name": "Jack Kayil"
+        },
+        {
+          "s365": 72504,
+          "name": "Michael Kessens"
+        },
+        {
+          "s365": 72630,
+          "name": "Christian Sengfelder"
+        },
+        {
+          "s365": 104704,
+          "name": "Michael Rataj"
+        },
+        {
+          "s365": 142235,
+          "name": "Till Pape"
+        },
+        {
+          "s365": 145178,
+          "name": "Zachary Ensminger"
+        }
+      ]
     },
     "gerw": {
-      "note": "Kader und Vereine automatisch von 365Scores. 'clubs' nur als Ersatz, wenn 365 keinen Verein kennt.",
-      "clubs": {
-        "Marie Gülich": "Townsville Fire (AUS)",
-        "Alina Hartmann": "ALBA BERLIN",
-        "Lina Sontag": "Cadí La Seu (ESP)",
-        "Emily Bessoir": "CB Hozono Global Jairis (ESP)"
-      }
+      "auto365": true,
+      "pool": [
+        {
+          "s365": 159319,
+          "name": "Leonie Fiebich"
+        },
+        {
+          "s365": 176456,
+          "name": "Frieda Bühner",
+          "also": "ZVVZ USK Praha"
+        },
+        {
+          "s365": 173477,
+          "name": "Luisa Geiselsöder",
+          "also": "Fenerbahçe"
+        },
+        {
+          "s365": 112716,
+          "name": "Nyara Sabally"
+        },
+        {
+          "s365": 176454,
+          "name": "Alexis Peterson-Smalls",
+          "fix": "Valencia Basket"
+        },
+        {
+          "s365": 173473,
+          "name": "Marie Gülich",
+          "club": "Townsville Fire"
+        },
+        {
+          "s365": 173474,
+          "name": "Alina Hartmann",
+          "club": "ALBA BERLIN"
+        },
+        {
+          "s365": 173478,
+          "name": "Lina Sontag",
+          "club": "Cadí La Seu"
+        },
+        {
+          "s365": 176455,
+          "name": "Emily Bessoir",
+          "club": "CB Hozono Global Jairis"
+        },
+        {
+          "s365": 173476,
+          "name": "Alexandra Wilke"
+        },
+        {
+          "name": "Frederike Askamp",
+          "club": "Eisvögel USC Freiburg"
+        },
+        {
+          "name": "Britta Daub",
+          "club": "Eisvögel USC Freiburg"
+        },
+        {
+          "name": "Marianna Byvatov",
+          "club": "BC Marburg"
+        },
+        {
+          "name": "Emma Eichmeyer",
+          "club": "Saarlouis Royals"
+        },
+        {
+          "name": "Nina Rosemeyer",
+          "club": "ALBA BERLIN"
+        },
+        {
+          "name": "Laura Zolper",
+          "club": "Basket Lattes Montpellier"
+        },
+        {
+          "name": "Patricia Broßmann",
+          "club": "Tauranga Whai"
+        },
+        {
+          "name": "Clara Bielefeld",
+          "club": "TCU (NCAA)"
+        }
+      ]
     }
   }
 }

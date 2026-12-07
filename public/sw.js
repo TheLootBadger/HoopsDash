@@ -1,5 +1,5 @@
 // Hoops Desk service worker: always try the network first, fall back to the last copy when offline.
-const C = 'hoops-v2';
+const C = 'hoops-v3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

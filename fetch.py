@@ -401,6 +401,20 @@ def squad(cid):
     return json.dumps({"players": out, "coach": coach}, ensure_ascii=False)
 
 
+def athc(pid):
+    """Nur Verein/Position eines Spielers (leichter Abruf fuer den Nationalkader-Pool)."""
+    j = json.loads(get(f"{B365}athletes/?{Q365}&athletes={pid}"))
+    a = (j.get("athletes") or [{}])[0]
+    c = {x["id"]: x for x in j.get("competitors") or []}.get(a.get("clubId")) or {}
+    return json.dumps({"id": a.get("id"), "name": a.get("name"), "pos": (a.get("position") or {}).get("shortName"),
+                       "club": c.get("name"), "clubId": c.get("id"), "clubIv": c.get("imageVersion")}, ensure_ascii=False)
+
+
+for pid in sorted({int(x["s365"]) for r in cfg.get("rosters", {}).values() for x in r.get("pool", []) if x.get("s365")}):
+    k = f"athc:{pid}"
+    if due(k, 12 * 3600e3):
+        attempt(k, f"365Scores Spieler {pid}", lambda pid=pid: athc(pid))
+
 for rk in cfg.get("rosters", {}):
     t = next((t for t in teams if t["key"] == rk and t.get("s365")), None)
     k = f"sq:{rk}"
