@@ -110,6 +110,7 @@ def attempt(key, label, fn):
 
 teams = cfg.get("teams", [])
 comp_names = cfg.get("competitions", {})
+leagues = cfg.get("leagues", [])
 
 # ---------- NBA ueber ESPN ----------
 for t in [t for t in teams if t.get("espnId")]:
@@ -120,6 +121,24 @@ for t in [t for t in teams if t.get("espnId")]:
 if due("espn:standings", 60 * 60e3):
     attempt("espn:standings", "ESPN standings",
             lambda: get("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"))
+
+
+def ncaa_top25():
+    j = json.loads(get("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/rankings"))
+    rk = next((r for r in j.get("rankings", []) if "AP" in (r.get("name") or "")), (j.get("rankings") or [None])[0])
+    if not rk:
+        raise ValueError("keine Rangliste")
+    rows = []
+    for r in rk.get("ranks", [])[:25]:
+        tm = r.get("team") or {}
+        logo = ((tm.get("logos") or [{}])[0] or {}).get("href") or tm.get("logo") or ""
+        rows.append({"pos": r.get("current"), "prev": r.get("previous"), "name": tm.get("location") or tm.get("nickname"),
+                     "id": tm.get("id"), "rec": r.get("recordSummary", ""), "pts": r.get("points"), "logo": logo})
+    return json.dumps({"title": rk.get("headline") or rk.get("name"), "date": rk.get("date"), "rows": rows}, ensure_ascii=False)
+
+
+if any(l.get("src") == "espn-ncaa" for l in leagues) and due("espn:ncaa", 6 * 3600e3):
+    attempt("espn:ncaa", "ESPN NCAA Top 25", ncaa_top25)
 
 # ---------- 365Scores ----------
 Q365 = "appTypeId=5&langId=1&timezoneName=Europe/Berlin&userCountryId=81"
@@ -140,6 +159,11 @@ for t in t365:
             attempt(k, f"365Scores {t['short']} ({kind})", lambda u=u: get(u))
 
 comps = sorted({c for t in t365 for c in t.get("comps", [])})
+for c in sorted({int(l["comp"]) for l in leagues if l.get("src") == "365" and l.get("comp")} - set(comps)):
+    k = f"s365:standings:{c}"
+    if due(k, 3 * 3600e3):  # nur Tabelle, Ligen ohne Lieblingsteam
+        attempt(k, f"365Scores Tabelle {comp_names.get(str(c), c)}",
+                lambda c=c: get(f"{B365}standings/?{Q365}&competitions={c}"))
 for c in comps:
     label = comp_names.get(str(c), f"Liga {c}")
     k = f"s365:standings:{c}"
@@ -232,6 +256,97 @@ for t in [t for t in teams if t.get("bbl2")]:
     if due(k, 60 * 60e3):
         attempt(k, f"{b['label']} Tabelle", lambda b=b: bbl2_table(b))
 
+for l in [l for l in leagues if l.get("src") == "bbl2" and l.get("table")]:
+    k = f"bbl2:ltable:{l['id']}"
+    if due(k, 60 * 60e3):
+        attempt(k, f"{l['name']} Tabelle", lambda l=l: bbl2_table({"table": l["table"], "label": l["name"]}))
+
+
+# ---------- Amateurligen ueber basketball-bund.net (DBB TeamSL) ----------
+def dbb_liga(liga):
+    base = "https://www.basketball-bund.net/rest/competition"
+    sp = json.loads(get(f"{base}/spielplan/id/{liga}"))["data"]
+    tb = json.loads(get(f"{base}/table/id/{liga}"))["data"]
+    ld = sp.get("ligaData") or {}
+    games = []
+    for m in sp.get("matches") or []:
+        try:
+            local = datetime.strptime(f"{m['kickoffDate']} {m.get('kickoffTime') or '00:00'}",
+                                      "%Y-%m-%d %H:%M").replace(tzinfo=BERLIN)
+        except Exception:
+            continue
+        res = re.match(r"^\s*(\d+)\s*:\s*(\d+)", str(m.get("result") or ""))
+        games.append({"t": int(local.timestamp() * 1000), "home": (m.get("homeTeam") or {}).get("teamname", ""),
+                      "away": (m.get("guestTeam") or {}).get("teamname", ""),
+                      "hs": int(res.group(1)) if res else None, "as": int(res.group(2)) if res else None,
+                      "off": bool(m.get("abgesagt") or m.get("verzicht"))})
+    rows = []
+    for e in ((tb.get("tabelle") or {}).get("entries") or []):
+        rows.append({"pos": e.get("rang"), "name": (e.get("team") or {}).get("teamname", ""), "p": e.get("anzspiele"),
+                     "w": e.get("s"), "l": e.get("n"), "pts": e.get("anzGewinnpunkte"), "diff": e.get("korbdiff")})
+    label = " ".join(x for x in (ld.get("skName"), ld.get("liganame")) if x)
+    return json.dumps({"label": label, "season": ld.get("seasonName"), "games": games, "rows": rows}, ensure_ascii=False)
+
+
+for liga in sorted({int(t["dbb"]["liga"]) for t in teams if t.get("dbb")} |
+                   {int(l["liga"]) for l in leagues if l.get("src") == "dbb"}):
+    k = f"dbb:{liga}"
+    if due(k, 25 * 60e3):
+        attempt(k, f"basketball-bund.net Liga {liga}", lambda liga=liga: dbb_liga(liga))
+
+# ---------- Tabellen von hessenschau.de (1. DBBL) ----------
+def hs_table(url):
+    page = get(url, HTML_HEADERS)
+    m = re.search(r'<table[^>]*seasonPositions[^>]*>(.*?)</table>', page, re.S)
+    if not m:
+        raise ValueError("Tabelle nicht gefunden")
+    rows = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S):
+        c = cells_of(row)
+        if len(c) < 8 or not c[0].isdigit():
+            continue
+        rows.append({"pos": int(c[0]), "name": c[1], "p": c[2], "w": c[3], "l": c[4], "pts": c[7],
+                     "diff": c[6] if c[6].startswith("-") else "+" + c[6]})
+    if not rows:
+        raise ValueError("Tabelle leer")
+    return json.dumps({"rows": rows}, ensure_ascii=False)
+
+
+# ---------- Spielplaene von fixturedownload.com (WNBL), Tabelle selbst berechnet ----------
+def fd_feed(feed):
+    data = json.loads(get(f"https://fixturedownload.com/feed/json/{feed}"))
+    games, tab = [], {}
+    for m in data:
+        try:
+            t = int(datetime.strptime(m["DateUtc"][:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=ZoneInfo("UTC")).timestamp() * 1000)
+        except Exception:
+            continue
+        hs, as_ = m.get("HomeTeamScore"), m.get("AwayTeamScore")
+        g = {"t": t, "home": m.get("HomeTeam", ""), "away": m.get("AwayTeam", ""), "hs": hs, "as": as_}
+        games.append(g)
+        if hs is None or as_ is None:
+            continue
+        for me, pf, pa in ((g["home"], hs, as_), (g["away"], as_, hs)):
+            r = tab.setdefault(me, {"name": me, "p": 0, "w": 0, "l": 0, "pf": 0, "pa": 0})
+            r["p"] += 1; r["pf"] += pf; r["pa"] += pa
+            r["w" if pf > pa else "l"] += 1
+    rows = sorted(tab.values(), key=lambda r: (-(r["w"] / r["p"]), -(r["pf"] / max(r["pa"], 1))))
+    for i, r in enumerate(rows):
+        r["pos"] = i + 1
+        r["pts"] = f"{100 * r['pf'] / max(r['pa'], 1):.1f}"
+        r["diff"] = r["pf"] - r["pa"]
+    return json.dumps({"games": games, "rows": rows}, ensure_ascii=False)
+
+
+for l in [l for l in leagues if l.get("src") == "hs"]:
+    k = f"hs:{l['id']}"
+    if due(k, 60 * 60e3):
+        attempt(k, f"{l['name']} Tabelle", lambda l=l: hs_table(l["url"]))
+for feed in sorted({t["fd"]["feed"] for t in teams if t.get("fd")} | {l["feed"] for l in leagues if l.get("src") == "fd"}):
+    k = f"fd:{feed}"
+    if due(k, 25 * 60e3):
+        attempt(k, f"fixturedownload {feed}", lambda feed=feed: fd_feed(feed))
+
 # ---------- News ueber Google News RSS ----------
 for t in teams:
     k = f"news:{t['key']}"
@@ -242,8 +357,9 @@ for t in teams:
         parts = hl.split("-")
         lang = parts[0]
         gl = parts[1] if len(parts) > 1 else lang.upper()
+        ce = "zh-Hans" if lang == "zh" else lang
         url = (f"https://news.google.com/rss/search?q={urllib.parse.quote(t['news'])}"
-               f"&hl={hl}&gl={gl}&ceid={gl}:{lang}")
+               f"&hl={hl}&gl={gl}&ceid={gl}:{ce}")
         root = ET.fromstring(get(url))
         items = []
         for it in root.iter("item"):
@@ -272,7 +388,7 @@ for name in sorted(os.listdir(CACHE)):
 # ---------- Logo-Adressen sammeln ----------
 urls = set()
 blob = "\n".join(v for v in raw.values() if "espncdn" in v).replace("\\/", "/")
-urls.update(re.findall(r"https://a\.espncdn\.com/i/teamlogos/nba/500/[a-z0-9]+\.png", blob))
+urls.update(re.findall(r"https://a\.espncdn\.com/i/teamlogos/(?:nba|ncaa)/500/[a-z0-9]+\.png", blob))
 for key, text in raw.items():
     if not key.startswith("s365_"):
         continue
@@ -359,9 +475,43 @@ for t in teams:
             if c:
                 S["colors"][lp] = c
 
+# ---------- Ausgabe (Rohdaten verschlankt, damit data.js am Handy klein bleibt) ----------
+def slim_side(c):
+    return {k: c.get(k) for k in ("id", "name", "score", "isWinner", "imageVersion")} if c else None
+
+
+def slim(key, text):
+    if not key.startswith("s365_"):
+        return text
+    try:
+        j = json.loads(text)
+    except Exception:
+        return text
+    out = {}
+    if "games" in j:
+        out["games"] = [{"id": g.get("id"), "startTime": g.get("startTime"), "statusGroup": g.get("statusGroup"),
+                         "statusText": g.get("statusText"), "stageName": g.get("stageName"),
+                         "competitionId": g.get("competitionId"),
+                         "competitionDisplayName": g.get("competitionDisplayName"),
+                         "homeCompetitor": slim_side(g.get("homeCompetitor")),
+                         "awayCompetitor": slim_side(g.get("awayCompetitor"))} for g in j.get("games") or []]
+    if "standings" in j:
+        out["standings"] = [{"displayName": st.get("displayName"), "isCurrentStage": st.get("isCurrentStage"),
+                             "stageNum": st.get("stageNum"), "groups": st.get("groups"),
+                             "rows": [{"position": r.get("position"), "groupNum": r.get("groupNum"),
+                                       "gamePlayed": r.get("gamePlayed"), "gamesWon": r.get("gamesWon"),
+                                       "gamesLost": r.get("gamesLost"), "pct": r.get("pct"),
+                                       "competitor": {k: (r.get("competitor") or {}).get(k)
+                                                      for k in ("id", "name", "imageVersion")}}
+                                      for r in st.get("rows") or []]} for st in j.get("standings") or []]
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
+
+raw = {k: slim(k, v) for k, v in raw.items()}
+
 # ---------- Ausgabe ----------
 S["updated"] = now_ms()
-pub = {"updated": S["updated"], "teams": teams, "competitions": comp_names,
+pub = {"updated": S["updated"], "teams": teams, "competitions": comp_names, "leagues": leagues,
        "logoOverride": cfg.get("logoOverride", {}), "news": S["news"], "err": S["err"],
        "logos": S["logos"], "colors": S["colors"]}
 parts = ["window.HOOPS=", json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), ";\nwindow.HOOPS_RAW={"]
