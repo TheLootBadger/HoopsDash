@@ -1,684 +1,833 @@
 {
- "teams": [
-  {
-   "key": "okc",
-   "name": "Oklahoma City Thunder",
-   "short": "Thunder",
-   "espnId": 25,
-   "conference": "Western Conference",
-   "news": "\"Oklahoma City Thunder\"",
-   "lang": "en-US",
-   "site": "https://www.nba.com/thunder",
-   "shop": "https://www.nbastore.eu/oklahoma-city-thunder/t-25920710+z-880821-1731662351",
-   "shopLabel": "NBA Store Europe"
+  "teams": [
+    {
+      "key": "okc",
+      "name": "Oklahoma City Thunder",
+      "short": "Thunder",
+      "espnId": 25,
+      "conference": "Western Conference",
+      "news": "\"Oklahoma City Thunder\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/thunder",
+      "shop": "https://www.nbastore.eu/oklahoma-city-thunder/t-25920710+z-880821-1731662351",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "min",
+      "name": "Minnesota Timberwolves",
+      "short": "Wolves",
+      "espnId": 16,
+      "conference": "Western Conference",
+      "news": "\"Minnesota Timberwolves\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/timberwolves",
+      "shop": "https://www.nbastore.eu/minnesota-timberwolves/t-36817417+z-9628361-630200030",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "den",
+      "name": "Denver Nuggets",
+      "short": "Nuggets",
+      "espnId": 7,
+      "conference": "Western Conference",
+      "news": "\"Denver Nuggets\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/nuggets",
+      "shop": "https://www.nbastore.eu/denver-nuggets/t-36709537+z-9818217-2061726982",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "chi",
+      "name": "Chicago Bulls",
+      "short": "Bulls",
+      "espnId": 4,
+      "conference": "Eastern Conference",
+      "news": "\"Chicago Bulls\"",
+      "lang": "en-US",
+      "site": "https://www.nba.com/bulls",
+      "shop": "https://www.nbastore.eu/chicago-bulls/t-70255189+z-849802-2710025869",
+      "shopLabel": "NBA Store Europe"
+    },
+    {
+      "key": "par",
+      "name": "Paris Basketball",
+      "short": "Paris",
+      "s365": 55269,
+      "comps": [
+        38,
+        569
+      ],
+      "news": "\"Paris Basketball\"",
+      "lang": "fr",
+      "site": "https://parisbasketball.com/",
+      "shop": "https://boutique.parisbasketball.com/",
+      "shopLabel": "Boutique"
+    },
+    {
+      "key": "asv",
+      "name": "LDLC ASVEL",
+      "short": "ASVEL",
+      "s365": 543,
+      "comps": [
+        38,
+        569
+      ],
+      "news": "ASVEL basket",
+      "lang": "fr",
+      "site": "https://www.ldlcasvel.com/",
+      "shop": "https://boutique.ldlcasvel.com/en/",
+      "shopLabel": "Boutique"
+    },
+    {
+      "key": "ham",
+      "name": "Veolia Towers Hamburg",
+      "short": "Towers",
+      "s365": 21207,
+      "comps": [
+        27
+      ],
+      "news": "\"Towers Hamburg\"",
+      "lang": "de",
+      "site": "https://www.hamburgtowers.de/",
+      "shop": "https://shop.hamburgtowers.de/",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "ros",
+      "name": "Rostock Seawolves",
+      "short": "Seawolves",
+      "s365": 21208,
+      "comps": [
+        27,
+        329
+      ],
+      "news": "\"Rostock Seawolves\"",
+      "lang": "de",
+      "site": "https://www.seawolves.de/",
+      "shop": "https://www.seawolves-fanshop.de/seawolves/",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "wed",
+      "name": "SC Rist Wedel",
+      "short": "Wedel",
+      "bbl2": {
+        "team": 539,
+        "match": "wedel",
+        "schedule": "spielplaene-prob",
+        "table": "tabelle-prob-nord",
+        "label": "ProB Nord"
+      },
+      "news": "\"Rist Wedel\"",
+      "lang": "de",
+      "logo": "custom/wedel.png",
+      "site": "https://www.scrist.de/",
+      "shop": "https://www.peakzone.de/club-shop/sc-rist-wedel/",
+      "shopLabel": "Onlineshop"
+    },
+    {
+      "key": "itz",
+      "name": "Itzehoe Eagles",
+      "short": "Eagles",
+      "logo": "https://www.eagles-basketball.de/templates/yootheme/cache/7f/logo_555_Itzehoe_Eagles-7f935b9b.png",
+      "bbl2": {
+        "team": 555,
+        "match": "itzehoe",
+        "schedule": "spielplaene-prob",
+        "table": "tabelle-prob-nord",
+        "label": "ProB Nord"
+      },
+      "news": "\"Itzehoe Eagles\"",
+      "lang": "de",
+      "site": "https://www.eagles-basketball.de/",
+      "shop": "https://www.eagles-basketball.de/index.php/proa-team/fanshop",
+      "shopLabel": "Fanshop"
+    },
+    {
+      "key": "sic",
+      "name": "Sichuan Blue Whales",
+      "short": "Sichuan",
+      "s365": 17561,
+      "comps": [
+        5911
+      ],
+      "news": "Sichuan Blue Whales basketball",
+      "lang": "en-US",
+      "site": "https://www.cbaleague.com/",
+      "siteLabel": "CBA (Liga)"
+    },
+    {
+      "key": "sha",
+      "name": "Shandong Hi-Speed Kirin",
+      "short": "Shandong",
+      "s365": 17567,
+      "comps": [
+        5911
+      ],
+      "news": "Shandong Kirin basketball",
+      "lang": "en-US",
+      "logo": "custom/shandong.png",
+      "site": "https://www.cbaleague.com/",
+      "siteLabel": "CBA (Liga)"
+    },
+    {
+      "key": "cal",
+      "name": "Calgary Surge",
+      "short": "Surge",
+      "s365": 75442,
+      "comps": [
+        7904
+      ],
+      "news": "\"Calgary Surge\"",
+      "lang": "en-CA",
+      "site": "https://www.calgarysurge.ca/",
+      "shop": "https://www.calgarysurgeshop.ca/",
+      "shopLabel": "Team Store"
+    },
+    {
+      "key": "win",
+      "name": "Winnipeg Sea Bears",
+      "short": "Sea Bears",
+      "s365": 75450,
+      "comps": [
+        7904
+      ],
+      "news": "\"Winnipeg Sea Bears\"",
+      "lang": "en-CA",
+      "site": "https://www.seabears.ca/",
+      "shop": "https://truenorthshop.com/pages/sea-bears",
+      "shopLabel": "Shop"
+    },
+    {
+      "key": "tas",
+      "name": "Tasmania JackJumpers",
+      "short": "JackJumpers",
+      "s365": 69016,
+      "comps": [
+        5486
+      ],
+      "news": "\"JackJumpers\"",
+      "lang": "en-AU",
+      "site": "https://www.jackjumpers.com.au/",
+      "shop": "https://shop.jackjumpers.com.au/",
+      "shopLabel": "Shop"
+    },
+    {
+      "key": "nzb",
+      "name": "New Zealand Breakers",
+      "short": "Breakers",
+      "s365": 12003,
+      "comps": [
+        5486
+      ],
+      "news": "\"NZ Breakers\" OR \"New Zealand Breakers\"",
+      "lang": "en-AU",
+      "site": "https://www.nzbreakers.basketball/",
+      "shop": "https://shop.nzbreakers.basketball/",
+      "shopLabel": "Shop"
+    },
+    {
+      "key": "ese",
+      "name": "TuS Esingen Eagles",
+      "short": "Esingen",
+      "group": "Germany",
+      "dbb": {
+        "liga": 53849,
+        "match": "esingen",
+        "label": "Bezirksliga HBLS"
+      },
+      "logo": "https://tus-esingen.de/typo3temp/assets/_processed_/f/b/csm_tus-esingen_quadratisch_c72a5c70f4.png",
+      "news": "\"TuS Esingen\" Basketball",
+      "lang": "de-DE",
+      "site": "https://tus-esingen.de/abteilungen/basketball.html",
+      "siteLabel": "Website"
+    },
+    {
+      "key": "ger",
+      "name": "Deutschland Herren",
+      "short": "DBB Herren",
+      "group": "🇩🇪 Team",
+      "s365": 2392,
+      "comps": [],
+      "league": "Nationalteam",
+      "news": "Basketball Nationalmannschaft Herren DBB",
+      "lang": "de-DE",
+      "site": "https://www.basketball-bund.de/",
+      "siteLabel": "DBB"
+    },
+    {
+      "key": "gerw",
+      "name": "Deutschland Damen",
+      "short": "DBB Damen",
+      "group": "🇩🇪 Team",
+      "s365": 20666,
+      "comps": [],
+      "league": "Nationalteam Damen",
+      "news": "Basketball Nationalmannschaft Damen DBB",
+      "lang": "de-DE",
+      "site": "https://www.basketball-bund.de/",
+      "siteLabel": "DBB"
+    },
+    {
+      "key": "nyl",
+      "name": "New York Liberty",
+      "short": "Liberty",
+      "group": "Women",
+      "s365": 1352,
+      "comps": [
+        106
+      ],
+      "news": "\"New York Liberty\" Sabally Fiebich",
+      "lang": "en-US",
+      "site": "https://liberty.wnba.com/",
+      "siteLabel": "Website"
+    },
+    {
+      "key": "tor",
+      "name": "Toronto Tempo",
+      "short": "Tempo",
+      "group": "Women",
+      "s365": 93471,
+      "comps": [
+        106
+      ],
+      "news": "\"Toronto Tempo\" WNBA",
+      "lang": "en-US",
+      "site": "https://tempo.wnba.com/",
+      "siteLabel": "Website"
+    },
+    {
+      "key": "por",
+      "name": "Portland Fire",
+      "short": "Fire",
+      "group": "Women",
+      "s365": 93472,
+      "comps": [
+        106
+      ],
+      "news": "\"Portland Fire\" WNBA",
+      "lang": "en-US",
+      "site": "https://fire.wnba.com/",
+      "siteLabel": "Website"
+    },
+    {
+      "key": "tasw",
+      "name": "Tasmania Jewels",
+      "short": "Jewels",
+      "group": "Women",
+      "fd": {
+        "feed": "wnbl-2026",
+        "match": "jewels",
+        "label": "WNBL"
+      },
+      "news": "\"Tasmania Jewels\"",
+      "lang": "en-AU"
+    },
+    {
+      "key": "sicw",
+      "name": "Sichuan Yuanda (W)",
+      "short": "Sichuan W",
+      "group": "Women",
+      "newsOnly": true,
+      "league": "WCBA",
+      "news": "四川女篮 WCBA",
+      "lang": "zh-CN"
+    },
+    {
+      "key": "shaw",
+      "name": "Shandong (W)",
+      "short": "Shandong W",
+      "group": "Women",
+      "newsOnly": true,
+      "league": "WCBA",
+      "news": "山东女篮 WCBA",
+      "lang": "zh-CN"
+    }
+  ],
+  "competitions": {
+    "569": "EuroLeague",
+    "38": "Betclic Élite",
+    "27": "BBL",
+    "5911": "CBA",
+    "7904": "CEBL",
+    "5486": "NBL",
+    "329": "EuroCup",
+    "5623": "G League",
+    "6391": "Champions League",
+    "6282": "FIBA Europe Cup",
+    "5897": "ProA",
+    "5835": "Élite 2",
+    "548": "ABA League",
+    "14": "Liga Endesa",
+    "19": "Lega A",
+    "85": "Greek Basket League",
+    "79": "Super Ligi",
+    "395": "LKL",
+    "391": "Korisliiga",
+    "8361": "B.League",
+    "401": "KBL",
+    "106": "WNBA",
+    "6817": "EuroLeague Women",
+    "331": "EuroCup Women"
   },
-  {
-   "key": "min",
-   "name": "Minnesota Timberwolves",
-   "short": "Wolves",
-   "espnId": 16,
-   "conference": "Western Conference",
-   "news": "\"Minnesota Timberwolves\"",
-   "lang": "en-US",
-   "site": "https://www.nba.com/timberwolves",
-   "shop": "https://www.nbastore.eu/minnesota-timberwolves/t-36817417+z-9628361-630200030",
-   "shopLabel": "NBA Store Europe"
+  "logoOverride": {
+    "_info": "365Scores-Team-ID -> Logo-URL. CBA: offizielle Logos von cbaleague.com (Saison 2026/27)",
+    "14007": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29115_300.png",
+    "17572": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29129_300.png",
+    "17564": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29125_300.png",
+    "22817": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29136_300.png",
+    "17562": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29132_300.png",
+    "17566": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29128_300.png",
+    "17558": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29140_300.png",
+    "17559": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29134_300.png",
+    "17563": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29139_300.png",
+    "17557": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29124_300.png",
+    "17573": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29137_300.png",
+    "17568": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29117_300.png",
+    "28465": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29131_300.png",
+    "17569": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29135_300.png",
+    "17565": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29118_300.png",
+    "17567": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29130_300.png",
+    "23026": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29133_300.png",
+    "17570": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29138_300.png",
+    "17561": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29127_300.png",
+    "72120": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/100074683_300.png"
   },
-  {
-   "key": "den",
-   "name": "Denver Nuggets",
-   "short": "Nuggets",
-   "espnId": 7,
-   "conference": "Western Conference",
-   "news": "\"Denver Nuggets\"",
-   "lang": "en-US",
-   "site": "https://www.nba.com/nuggets",
-   "shop": "https://www.nbastore.eu/denver-nuggets/t-36709537+z-9818217-2061726982",
-   "shopLabel": "NBA Store Europe"
+  "leagues": [
+    {
+      "id": "nba",
+      "name": "NBA",
+      "region": "North America",
+      "src": "espn-nba",
+      "champ": "New York Knicks",
+      "champYear": "2026"
+    },
+    {
+      "id": "gl",
+      "name": "G League",
+      "region": "North America",
+      "src": "365",
+      "champ": "Greensboro Swarm",
+      "champYear": "2026",
+      "comp": 5623
+    },
+    {
+      "id": "ncaa",
+      "name": "NCAA · AP Top 25",
+      "region": "North America",
+      "src": "espn-ncaa",
+      "champ": "Michigan",
+      "champYear": "2026"
+    },
+    {
+      "id": "cebl",
+      "name": "CEBL",
+      "region": "North America",
+      "src": "365",
+      "champ": "Winnipeg Sea Bears",
+      "champYear": "2026",
+      "comp": 7904
+    },
+    {
+      "id": "el",
+      "name": "EuroLeague",
+      "region": "Europe · International",
+      "src": "365",
+      "champ": "Olympiacos",
+      "champYear": "2026",
+      "comp": 569
+    },
+    {
+      "id": "ec",
+      "name": "EuroCup",
+      "region": "Europe · International",
+      "src": "365",
+      "champ": "JL Bourg",
+      "champYear": "2026",
+      "comp": 329
+    },
+    {
+      "id": "bcl",
+      "name": "Champions League",
+      "region": "Europe · International",
+      "src": "365",
+      "champ": "Rytas Vilnius",
+      "champYear": "2026",
+      "comp": 6391
+    },
+    {
+      "id": "fec",
+      "name": "FIBA Europe Cup",
+      "region": "Europe · International",
+      "src": "365",
+      "champ": "Bilbao Basket",
+      "champYear": "2026",
+      "comp": 6282
+    },
+    {
+      "id": "bbl",
+      "name": "BBL",
+      "region": "Germany",
+      "src": "365",
+      "champ": "ALBA Berlin",
+      "champYear": "2026",
+      "comp": 27
+    },
+    {
+      "id": "proa",
+      "name": "ProA",
+      "region": "Germany",
+      "src": "365",
+      "champ": "Phoenix Hagen",
+      "champYear": "2026",
+      "comp": 5897
+    },
+    {
+      "id": "probn",
+      "name": "ProB Nord",
+      "region": "Germany",
+      "src": "bbl2",
+      "champ": "",
+      "champYear": "",
+      "table": "tabelle-prob-nord"
+    },
+    {
+      "id": "probs",
+      "name": "ProB Süd",
+      "region": "Germany",
+      "src": "bbl2",
+      "champ": "",
+      "champYear": "",
+      "table": "tabelle-prob-sued"
+    },
+    {
+      "id": "hbls",
+      "name": "Bezirksliga HBLS (SH)",
+      "region": "Germany",
+      "src": "dbb",
+      "champ": "",
+      "champYear": "",
+      "liga": 53849
+    },
+    {
+      "id": "lnb",
+      "name": "Betclic Élite",
+      "region": "France",
+      "src": "365",
+      "champ": "AS Monaco",
+      "champYear": "2026",
+      "comp": 38
+    },
+    {
+      "id": "e2",
+      "name": "Élite 2",
+      "region": "France",
+      "src": "365",
+      "champ": "Roanne",
+      "champYear": "2026",
+      "comp": 5835
+    },
+    {
+      "id": "aba",
+      "name": "ABA League",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Dubai Basketball",
+      "champYear": "2026",
+      "comp": 548
+    },
+    {
+      "id": "acb",
+      "name": "Liga Endesa (ESP)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Valencia Basket",
+      "champYear": "2026",
+      "comp": 14
+    },
+    {
+      "id": "lba",
+      "name": "Lega A (ITA)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Olimpia Milano",
+      "champYear": "2026",
+      "comp": 19
+    },
+    {
+      "id": "gbl",
+      "name": "Basket League (GRE)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Olympiacos",
+      "champYear": "2026",
+      "comp": 85
+    },
+    {
+      "id": "bsl",
+      "name": "Super Ligi (TUR)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Fenerbahçe",
+      "champYear": "2026",
+      "comp": 79
+    },
+    {
+      "id": "lkl",
+      "name": "LKL (LTU)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Žalgiris",
+      "champYear": "2026",
+      "comp": 395
+    },
+    {
+      "id": "fin",
+      "name": "Korisliiga (FIN)",
+      "region": "Europe · National",
+      "src": "365",
+      "champ": "Salon Vilpas",
+      "champYear": "2026",
+      "comp": 391
+    },
+    {
+      "id": "cba",
+      "name": "CBA",
+      "region": "Asia · Oceania",
+      "src": "365",
+      "champ": "Shanghai Sharks",
+      "champYear": "2026",
+      "comp": 5911
+    },
+    {
+      "id": "bl",
+      "name": "B.League (JPN)",
+      "region": "Asia · Oceania",
+      "src": "365",
+      "champ": "Nagasaki Velca",
+      "champYear": "2026",
+      "comp": 8361
+    },
+    {
+      "id": "kbl",
+      "name": "KBL (KOR)",
+      "region": "Asia · Oceania",
+      "src": "365",
+      "champ": "Busan KCC Egis",
+      "champYear": "2026",
+      "comp": 401
+    },
+    {
+      "id": "nbl",
+      "name": "NBL (AUS/NZ)",
+      "region": "Asia · Oceania",
+      "src": "365",
+      "champ": "Sydney Kings",
+      "champYear": "2026",
+      "comp": 5486
+    },
+    {
+      "id": "wnba",
+      "name": "WNBA",
+      "region": "Women",
+      "src": "365",
+      "champ": "Golden State Valkyries",
+      "champYear": "2026",
+      "comp": 106
+    },
+    {
+      "id": "dbbl",
+      "name": "1. DBBL (GER)",
+      "region": "Women",
+      "src": "hs",
+      "champ": "Rutronik Stars Keltern",
+      "champYear": "2026",
+      "url": "https://www.hessenschau.de/sport/ergebnisse-tabellen/basketball-1bl102.html"
+    },
+    {
+      "id": "elw",
+      "name": "EuroLeague Women",
+      "region": "Women",
+      "src": "365",
+      "champ": "Fenerbahçe",
+      "champYear": "2026",
+      "comp": 6817
+    },
+    {
+      "id": "ecw",
+      "name": "EuroCup Women",
+      "region": "Women",
+      "src": "365",
+      "champ": "ÇBK Mersin",
+      "champYear": "2026",
+      "comp": 331
+    },
+    {
+      "id": "wnbl",
+      "name": "WNBL (AUS)",
+      "region": "Women",
+      "src": "fd",
+      "champ": "Townsville Fire",
+      "champYear": "2026",
+      "feed": "wnbl-2026"
+    },
+    {
+      "id": "wcba",
+      "name": "WCBA (CHN)",
+      "region": "Women",
+      "src": "none",
+      "champ": "Sichuan Yuanda",
+      "champYear": "2026"
+    }
+  ],
+  "_leaguesInfo": "Meister = letzter abgeschlossener Titel (recherchiert 07.12.2026). champ leer = nicht ermittelt.",
+  "players": [
+    {
+      "name": "Franz Wagner",
+      "s365": 90176,
+      "league": "NBA"
+    },
+    {
+      "name": "Dennis Schröder",
+      "s365": 53421,
+      "league": "NBA"
+    },
+    {
+      "name": "Isaiah Hartenstein",
+      "s365": 64157,
+      "league": "NBA"
+    },
+    {
+      "name": "Moritz Wagner",
+      "s365": 64170,
+      "league": "NBA"
+    },
+    {
+      "name": "Tristan da Silva",
+      "s365": 89763,
+      "league": "NBA"
+    },
+    {
+      "name": "Hannes Steinbach",
+      "s365": 145219,
+      "league": "NBA"
+    },
+    {
+      "name": "Christian Anderson",
+      "s365": 190889,
+      "league": "NBA"
+    },
+    {
+      "name": "Ariel Hukporti",
+      "s365": 145590,
+      "league": "NBA"
+    },
+    {
+      "name": "Maodo Lo",
+      "s365": 53170,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "David Krämer",
+      "s365": 88518,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Nick Weiler-Babb",
+      "s365": 81571,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Isaac Bonga",
+      "s365": 64168,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Daniel Theis",
+      "s365": 53320,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Dylan Osetkowski",
+      "s365": 81643,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Sebastian Herrera",
+      "s365": 121393,
+      "league": "EuroLeague"
+    },
+    {
+      "name": "Satou Sabally",
+      "s365": 95117,
+      "league": "WNBA / Women"
+    },
+    {
+      "name": "Leonie Fiebich",
+      "s365": 159319,
+      "league": "WNBA / Women"
+    },
+    {
+      "name": "Nyara Sabally",
+      "s365": 112716,
+      "league": "WNBA / Women"
+    },
+    {
+      "name": "Luisa Geiselsöder",
+      "s365": 173477,
+      "league": "WNBA / Women"
+    },
+    {
+      "name": "Frieda Bühner",
+      "s365": 176456,
+      "league": "WNBA / Women"
+    },
+    {
+      "name": "Luisa Geiselsöder",
+      "s365": 173477,
+      "league": "EuroLeague Women",
+      "club365": {
+        "id": 5567,
+        "name": "Fenerbahçe (W)"
+      }
+    },
+    {
+      "name": "Alexis Peterson",
+      "s365": 176454,
+      "league": "EuroLeague Women",
+      "club365": {
+        "id": 54417,
+        "name": "Valencia Basket (W)"
+      }
+    },
+    {
+      "name": "Frieda Bühner",
+      "s365": 176456,
+      "league": "EuroLeague Women",
+      "club365": {
+        "id": 5563,
+        "name": "ZVVZ USK Praha (W)"
+      }
+    }
+  ],
+  "_playersInfo": "Deutsche Spieler/innen ausserhalb der BBL-Teams. s365 = 365Scores-Athleten-ID (Suche: webws.365scores.com/web/search/?query=NAME). Stand 07.12.2026. club365 = Verein laut FIBA-Liste EuroLeague Women 2026-27 (365Scores fuehrt dort keine Einzelstatistik).",
+  "playerNews": {
+    "query": "(\"Franz Wagner\" OR \"Schröder\" OR Hartenstein OR \"Moritz Wagner\" OR \"da Silva\" OR Steinbach OR Theis OR Bonga OR \"Maodo Lo\" OR Sabally OR Fiebich OR Geiselsöder OR \"Weiler-Babb\" OR Osetkowski) Basketball",
+    "lang": "de-DE"
   },
-  {
-   "key": "chi",
-   "name": "Chicago Bulls",
-   "short": "Bulls",
-   "espnId": 4,
-   "conference": "Eastern Conference",
-   "news": "\"Chicago Bulls\"",
-   "lang": "en-US",
-   "site": "https://www.nba.com/bulls",
-   "shop": "https://www.nbastore.eu/chicago-bulls/t-70255189+z-849802-2710025869",
-   "shopLabel": "NBA Store Europe"
-  },
-  {
-   "key": "par",
-   "name": "Paris Basketball",
-   "short": "Paris",
-   "s365": 55269,
-   "comps": [
-    38,
-    569
-   ],
-   "news": "\"Paris Basketball\"",
-   "lang": "fr",
-   "site": "https://parisbasketball.com/",
-   "shop": "https://boutique.parisbasketball.com/",
-   "shopLabel": "Boutique"
-  },
-  {
-   "key": "asv",
-   "name": "LDLC ASVEL",
-   "short": "ASVEL",
-   "s365": 543,
-   "comps": [
-    38,
-    569
-   ],
-   "news": "ASVEL basket",
-   "lang": "fr",
-   "site": "https://www.ldlcasvel.com/",
-   "shop": "https://boutique.ldlcasvel.com/en/",
-   "shopLabel": "Boutique"
-  },
-  {
-   "key": "ham",
-   "name": "Veolia Towers Hamburg",
-   "short": "Towers",
-   "s365": 21207,
-   "comps": [
-    27
-   ],
-   "news": "\"Towers Hamburg\"",
-   "lang": "de",
-   "site": "https://www.hamburgtowers.de/",
-   "shop": "https://shop.hamburgtowers.de/",
-   "shopLabel": "Fanshop"
-  },
-  {
-   "key": "ros",
-   "name": "Rostock Seawolves",
-   "short": "Seawolves",
-   "s365": 21208,
-   "comps": [
-    27,
-    329
-   ],
-   "news": "\"Rostock Seawolves\"",
-   "lang": "de",
-   "site": "https://www.seawolves.de/",
-   "shop": "https://www.seawolves-fanshop.de/seawolves/",
-   "shopLabel": "Fanshop"
-  },
-  {
-   "key": "wed",
-   "name": "SC Rist Wedel",
-   "short": "Wedel",
-   "bbl2": {
-    "team": 539,
-    "match": "wedel",
-    "schedule": "spielplaene-prob",
-    "table": "tabelle-prob-nord",
-    "label": "ProB Nord"
-   },
-   "news": "\"Rist Wedel\"",
-   "lang": "de",
-   "logo": "custom/wedel.png",
-   "site": "https://www.scrist.de/",
-   "shop": "https://www.peakzone.de/club-shop/sc-rist-wedel/",
-   "shopLabel": "Onlineshop"
-  },
-  {
-   "key": "itz",
-   "name": "Itzehoe Eagles",
-   "short": "Eagles",
-   "logo": "https://www.eagles-basketball.de/templates/yootheme/cache/7f/logo_555_Itzehoe_Eagles-7f935b9b.png",
-   "bbl2": {
-    "team": 555,
-    "match": "itzehoe",
-    "schedule": "spielplaene-prob",
-    "table": "tabelle-prob-nord",
-    "label": "ProB Nord"
-   },
-   "news": "\"Itzehoe Eagles\"",
-   "lang": "de",
-   "site": "https://www.eagles-basketball.de/",
-   "shop": "https://www.eagles-basketball.de/index.php/proa-team/fanshop",
-   "shopLabel": "Fanshop"
-  },
-  {
-   "key": "sic",
-   "name": "Sichuan Blue Whales",
-   "short": "Sichuan",
-   "s365": 17561,
-   "comps": [
-    5911
-   ],
-   "news": "Sichuan Blue Whales basketball",
-   "lang": "en-US",
-   "site": "https://www.cbaleague.com/",
-   "siteLabel": "CBA (Liga)"
-  },
-  {
-   "key": "sha",
-   "name": "Shandong Hi-Speed Kirin",
-   "short": "Shandong",
-   "s365": 17567,
-   "comps": [
-    5911
-   ],
-   "news": "Shandong Kirin basketball",
-   "lang": "en-US",
-   "logo": "custom/shandong.png",
-   "site": "https://www.cbaleague.com/",
-   "siteLabel": "CBA (Liga)"
-  },
-  {
-   "key": "cal",
-   "name": "Calgary Surge",
-   "short": "Surge",
-   "s365": 75442,
-   "comps": [
-    7904
-   ],
-   "news": "\"Calgary Surge\"",
-   "lang": "en-CA",
-   "site": "https://www.calgarysurge.ca/",
-   "shop": "https://www.calgarysurgeshop.ca/",
-   "shopLabel": "Team Store"
-  },
-  {
-   "key": "win",
-   "name": "Winnipeg Sea Bears",
-   "short": "Sea Bears",
-   "s365": 75450,
-   "comps": [
-    7904
-   ],
-   "news": "\"Winnipeg Sea Bears\"",
-   "lang": "en-CA",
-   "site": "https://www.seabears.ca/",
-   "shop": "https://truenorthshop.com/pages/sea-bears",
-   "shopLabel": "Shop"
-  },
-  {
-   "key": "tas",
-   "name": "Tasmania JackJumpers",
-   "short": "JackJumpers",
-   "s365": 69016,
-   "comps": [
-    5486
-   ],
-   "news": "\"JackJumpers\"",
-   "lang": "en-AU",
-   "site": "https://www.jackjumpers.com.au/",
-   "shop": "https://shop.jackjumpers.com.au/",
-   "shopLabel": "Shop"
-  },
-  {
-   "key": "nzb",
-   "name": "New Zealand Breakers",
-   "short": "Breakers",
-   "s365": 12003,
-   "comps": [
-    5486
-   ],
-   "news": "\"NZ Breakers\" OR \"New Zealand Breakers\"",
-   "lang": "en-AU",
-   "site": "https://www.nzbreakers.basketball/",
-   "shop": "https://shop.nzbreakers.basketball/",
-   "shopLabel": "Shop"
-  },
-  {
-   "key": "ese",
-   "name": "TuS Esingen Eagles",
-   "short": "Esingen",
-   "group": "Germany",
-   "dbb": {
-    "liga": 53849,
-    "match": "esingen",
-    "label": "Bezirksliga HBLS"
-   },
-   "logo": "https://tus-esingen.de/typo3temp/assets/_processed_/f/b/csm_tus-esingen_quadratisch_c72a5c70f4.png",
-   "news": "\"TuS Esingen\" Basketball",
-   "lang": "de-DE",
-   "site": "https://tus-esingen.de/abteilungen/basketball.html",
-   "siteLabel": "Website"
-  },
-  {
-   "key": "ger",
-   "name": "Deutschland Herren",
-   "short": "DBB Herren",
-   "group": "🇩🇪 Team",
-   "s365": 2392,
-   "comps": [],
-   "league": "Nationalteam",
-   "news": "Basketball Nationalmannschaft Herren DBB",
-   "lang": "de-DE",
-   "site": "https://www.basketball-bund.de/",
-   "siteLabel": "DBB"
-  },
-  {
-   "key": "gerw",
-   "name": "Deutschland Damen",
-   "short": "DBB Damen",
-   "group": "🇩🇪 Team",
-   "s365": 20666,
-   "comps": [],
-   "league": "Nationalteam Damen",
-   "news": "Basketball Nationalmannschaft Damen DBB",
-   "lang": "de-DE",
-   "site": "https://www.basketball-bund.de/",
-   "siteLabel": "DBB"
-  },
-  {
-   "key": "nyl",
-   "name": "New York Liberty",
-   "short": "Liberty",
-   "group": "Women",
-   "s365": 1352,
-   "comps": [
-    106
-   ],
-   "news": "\"New York Liberty\" Sabally Fiebich",
-   "lang": "en-US",
-   "site": "https://liberty.wnba.com/",
-   "siteLabel": "Website"
-  },
-  {
-   "key": "tor",
-   "name": "Toronto Tempo",
-   "short": "Tempo",
-   "group": "Women",
-   "s365": 93471,
-   "comps": [
-    106
-   ],
-   "news": "\"Toronto Tempo\" WNBA",
-   "lang": "en-US",
-   "site": "https://tempo.wnba.com/",
-   "siteLabel": "Website"
-  },
-  {
-   "key": "por",
-   "name": "Portland Fire",
-   "short": "Fire",
-   "group": "Women",
-   "s365": 93472,
-   "comps": [
-    106
-   ],
-   "news": "\"Portland Fire\" WNBA",
-   "lang": "en-US",
-   "site": "https://fire.wnba.com/",
-   "siteLabel": "Website"
-  },
-  {
-   "key": "tasw",
-   "name": "Tasmania Jewels",
-   "short": "Jewels",
-   "group": "Women",
-   "fd": {
-    "feed": "wnbl-2026",
-    "match": "jewels",
-    "label": "WNBL"
-   },
-   "news": "\"Tasmania Jewels\"",
-   "lang": "en-AU"
-  },
-  {
-   "key": "sicw",
-   "name": "Sichuan Yuanda (W)",
-   "short": "Sichuan W",
-   "group": "Women",
-   "newsOnly": true,
-   "league": "WCBA",
-   "news": "四川女篮 WCBA",
-   "lang": "zh-CN"
-  },
-  {
-   "key": "shaw",
-   "name": "Shandong (W)",
-   "short": "Shandong W",
-   "group": "Women",
-   "newsOnly": true,
-   "league": "WCBA",
-   "news": "山东女篮 WCBA",
-   "lang": "zh-CN"
+  "rosters": {
+    "ger": {
+      "note": "Kader und Vereine automatisch von 365Scores. 'clubs' nur als Ersatz, wenn 365 keinen Verein kennt.",
+      "clubs": {}
+    },
+    "gerw": {
+      "note": "Kader und Vereine automatisch von 365Scores. 'clubs' nur als Ersatz, wenn 365 keinen Verein kennt.",
+      "clubs": {
+        "Marie Gülich": "Townsville Fire (AUS)",
+        "Alina Hartmann": "ALBA BERLIN",
+        "Lina Sontag": "Cadí La Seu (ESP)",
+        "Emily Bessoir": "CB Hozono Global Jairis (ESP)"
+      }
+    }
   }
- ],
- "competitions": {
-  "569": "EuroLeague",
-  "38": "Betclic Élite",
-  "27": "BBL",
-  "5911": "CBA",
-  "7904": "CEBL",
-  "5486": "NBL",
-  "329": "EuroCup",
-  "5623": "G League",
-  "6391": "Champions League",
-  "6282": "FIBA Europe Cup",
-  "5897": "ProA",
-  "5835": "Élite 2",
-  "548": "ABA League",
-  "14": "Liga Endesa",
-  "19": "Lega A",
-  "85": "Greek Basket League",
-  "79": "Super Ligi",
-  "395": "LKL",
-  "391": "Korisliiga",
-  "8361": "B.League",
-  "401": "KBL",
-  "106": "WNBA",
-  "6817": "EuroLeague Women",
-  "331": "EuroCup Women"
- },
- "logoOverride": {
-  "_info": "365Scores-Team-ID -> Logo-URL. CBA: offizielle Logos von cbaleague.com (Saison 2026/27)",
-  "14007": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29115_300.png",
-  "17572": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29129_300.png",
-  "17564": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29125_300.png",
-  "22817": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29136_300.png",
-  "17562": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29132_300.png",
-  "17566": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29128_300.png",
-  "17558": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29140_300.png",
-  "17559": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29134_300.png",
-  "17563": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29139_300.png",
-  "17557": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29124_300.png",
-  "17573": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29137_300.png",
-  "17568": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29117_300.png",
-  "28465": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29131_300.png",
-  "17569": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29135_300.png",
-  "17565": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29118_300.png",
-  "17567": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29130_300.png",
-  "23026": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29133_300.png",
-  "17570": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29138_300.png",
-  "17561": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/29127_300.png",
-  "72120": "https://image.cbaleague.com/cbaleague/teamlogo/300x300/100074683_300.png"
- },
- "leagues": [
-  {
-   "id": "nba",
-   "name": "NBA",
-   "region": "North America",
-   "src": "espn-nba",
-   "champ": "New York Knicks",
-   "champYear": "2026"
-  },
-  {
-   "id": "gl",
-   "name": "G League",
-   "region": "North America",
-   "src": "365",
-   "champ": "Greensboro Swarm",
-   "champYear": "2026",
-   "comp": 5623
-  },
-  {
-   "id": "ncaa",
-   "name": "NCAA · AP Top 25",
-   "region": "North America",
-   "src": "espn-ncaa",
-   "champ": "Michigan",
-   "champYear": "2026"
-  },
-  {
-   "id": "cebl",
-   "name": "CEBL",
-   "region": "North America",
-   "src": "365",
-   "champ": "Winnipeg Sea Bears",
-   "champYear": "2026",
-   "comp": 7904
-  },
-  {
-   "id": "el",
-   "name": "EuroLeague",
-   "region": "Europe · International",
-   "src": "365",
-   "champ": "Olympiacos",
-   "champYear": "2026",
-   "comp": 569
-  },
-  {
-   "id": "ec",
-   "name": "EuroCup",
-   "region": "Europe · International",
-   "src": "365",
-   "champ": "JL Bourg",
-   "champYear": "2026",
-   "comp": 329
-  },
-  {
-   "id": "bcl",
-   "name": "Champions League",
-   "region": "Europe · International",
-   "src": "365",
-   "champ": "Rytas Vilnius",
-   "champYear": "2026",
-   "comp": 6391
-  },
-  {
-   "id": "fec",
-   "name": "FIBA Europe Cup",
-   "region": "Europe · International",
-   "src": "365",
-   "champ": "Bilbao Basket",
-   "champYear": "2026",
-   "comp": 6282
-  },
-  {
-   "id": "bbl",
-   "name": "BBL",
-   "region": "Germany",
-   "src": "365",
-   "champ": "ALBA Berlin",
-   "champYear": "2026",
-   "comp": 27
-  },
-  {
-   "id": "proa",
-   "name": "ProA",
-   "region": "Germany",
-   "src": "365",
-   "champ": "Phoenix Hagen",
-   "champYear": "2026",
-   "comp": 5897
-  },
-  {
-   "id": "probn",
-   "name": "ProB Nord",
-   "region": "Germany",
-   "src": "bbl2",
-   "champ": "",
-   "champYear": "",
-   "table": "tabelle-prob-nord"
-  },
-  {
-   "id": "probs",
-   "name": "ProB Süd",
-   "region": "Germany",
-   "src": "bbl2",
-   "champ": "",
-   "champYear": "",
-   "table": "tabelle-prob-sued"
-  },
-  {
-   "id": "hbls",
-   "name": "Bezirksliga HBLS (SH)",
-   "region": "Germany",
-   "src": "dbb",
-   "champ": "",
-   "champYear": "",
-   "liga": 53849
-  },
-  {
-   "id": "lnb",
-   "name": "Betclic Élite",
-   "region": "France",
-   "src": "365",
-   "champ": "AS Monaco",
-   "champYear": "2026",
-   "comp": 38
-  },
-  {
-   "id": "e2",
-   "name": "Élite 2",
-   "region": "France",
-   "src": "365",
-   "champ": "Roanne",
-   "champYear": "2026",
-   "comp": 5835
-  },
-  {
-   "id": "aba",
-   "name": "ABA League",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Dubai Basketball",
-   "champYear": "2026",
-   "comp": 548
-  },
-  {
-   "id": "acb",
-   "name": "Liga Endesa (ESP)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Valencia Basket",
-   "champYear": "2026",
-   "comp": 14
-  },
-  {
-   "id": "lba",
-   "name": "Lega A (ITA)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Olimpia Milano",
-   "champYear": "2026",
-   "comp": 19
-  },
-  {
-   "id": "gbl",
-   "name": "Basket League (GRE)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Olympiacos",
-   "champYear": "2026",
-   "comp": 85
-  },
-  {
-   "id": "bsl",
-   "name": "Super Ligi (TUR)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Fenerbahçe",
-   "champYear": "2026",
-   "comp": 79
-  },
-  {
-   "id": "lkl",
-   "name": "LKL (LTU)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Žalgiris",
-   "champYear": "2026",
-   "comp": 395
-  },
-  {
-   "id": "fin",
-   "name": "Korisliiga (FIN)",
-   "region": "Europe · National",
-   "src": "365",
-   "champ": "Salon Vilpas",
-   "champYear": "2026",
-   "comp": 391
-  },
-  {
-   "id": "cba",
-   "name": "CBA",
-   "region": "Asia · Oceania",
-   "src": "365",
-   "champ": "Shanghai Sharks",
-   "champYear": "2026",
-   "comp": 5911
-  },
-  {
-   "id": "bl",
-   "name": "B.League (JPN)",
-   "region": "Asia · Oceania",
-   "src": "365",
-   "champ": "Nagasaki Velca",
-   "champYear": "2026",
-   "comp": 8361
-  },
-  {
-   "id": "kbl",
-   "name": "KBL (KOR)",
-   "region": "Asia · Oceania",
-   "src": "365",
-   "champ": "Busan KCC Egis",
-   "champYear": "2026",
-   "comp": 401
-  },
-  {
-   "id": "nbl",
-   "name": "NBL (AUS/NZ)",
-   "region": "Asia · Oceania",
-   "src": "365",
-   "champ": "Sydney Kings",
-   "champYear": "2026",
-   "comp": 5486
-  },
-  {
-   "id": "wnba",
-   "name": "WNBA",
-   "region": "Women",
-   "src": "365",
-   "champ": "Golden State Valkyries",
-   "champYear": "2026",
-   "comp": 106
-  },
-  {
-   "id": "dbbl",
-   "name": "1. DBBL (GER)",
-   "region": "Women",
-   "src": "hs",
-   "champ": "Rutronik Stars Keltern",
-   "champYear": "2026",
-   "url": "https://www.hessenschau.de/sport/ergebnisse-tabellen/basketball-1bl102.html"
-  },
-  {
-   "id": "elw",
-   "name": "EuroLeague Women",
-   "region": "Women",
-   "src": "365",
-   "champ": "Fenerbahçe",
-   "champYear": "2026",
-   "comp": 6817
-  },
-  {
-   "id": "ecw",
-   "name": "EuroCup Women",
-   "region": "Women",
-   "src": "365",
-   "champ": "ÇBK Mersin",
-   "champYear": "2026",
-   "comp": 331
-  },
-  {
-   "id": "wnbl",
-   "name": "WNBL (AUS)",
-   "region": "Women",
-   "src": "fd",
-   "champ": "Townsville Fire",
-   "champYear": "2026",
-   "feed": "wnbl-2026"
-  },
-  {
-   "id": "wcba",
-   "name": "WCBA (CHN)",
-   "region": "Women",
-   "src": "none",
-   "champ": "Sichuan Yuanda",
-   "champYear": "2026"
-  }
- ],
- "_leaguesInfo": "Meister = letzter abgeschlossener Titel (recherchiert 07.12.2026). champ leer = nicht ermittelt."
 }

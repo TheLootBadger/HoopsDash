@@ -178,6 +178,18 @@ tr.me td:first-child{box-shadow:inset 4px 0 0 var(--c,var(--acc));color:var(--in
 .tn2{font:600 12px Barlow,sans-serif;color:var(--mute);margin:10px 4px 6px}
 .ch{font:600 11.5px Barlow,sans-serif;color:#b8860b;white-space:nowrap;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,#e0a526 14%,var(--card2))}
 .chl{font-size:13px;color:var(--mute);margin:2px 4px 8px}.chl b{color:var(--ink)}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-top:1px solid var(--line);font-size:13.5px}.rr:first-of-type{border-top:0}.rr b{font-weight:600}.rr span{color:var(--mute);text-align:right}.rr em{font-style:normal;color:var(--mute);font-size:12px}.rr .st{font:600 10.5px Barlow,sans-serif;color:var(--acc);margin-left:5px;vertical-align:1px}
+.pc{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:10px}.ph .lg{--s:36px}.pn{flex:1;min-width:0}.pn b{display:block;font:700 18px/1.1 "Barlow Condensed",sans-serif}.pn small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13px;margin:10px 0 8px}.pg .lg,.pr .lg{--s:16px}
+.pg i,.pr i{font:800 12px/1 "Barlow Condensed",sans-serif;font-style:normal;width:18px;height:18px;display:inline-grid;place-items:center;border-radius:5px;color:#fff}
+.pg i.W,.pr i.W{background:var(--win)}.pg i.L,.pr i.L{background:var(--live)}
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ps span{background:var(--card2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ps b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--ink);margin-bottom:2px;letter-spacing:0}
+.ps2{font-size:12.5px;color:var(--mute);margin-top:8px}.ps2 b{color:var(--ink)}
+details.sx.in{box-shadow:none;background:var(--card2);margin:10px 0 0}details.sx.in>summary{min-height:40px;padding:8px 12px;font-size:14px}
+.pr{padding:7px 4px;border-top:1px solid var(--line);font-size:12.5px}.pr:first-child{border-top:0}.pr>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.pr small{color:var(--mute)}
+#tabs button{font-size:15px}
 .tl{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);padding:9px 6px;min-height:54px;border-radius:0}
 .tl:first-child{border-top:0}
 .tl:hover{background:var(--card2)}
@@ -210,7 +222,7 @@ tr.gap td{text-align:center!important;color:var(--mute);padding:2px;font-size:12
  th,td{padding:6px 6px}
 }
 </style>
-<nav id="tabs" role="tablist"><button role="tab" data-t="games" aria-selected="true">Games</button><button role="tab" data-t="teams" aria-selected="false">Teams</button><button role="tab" data-t="table" aria-selected="false">Tables</button><button role="tab" data-t="news" aria-selected="false">News</button></nav>
+<nav id="tabs" role="tablist"><button role="tab" data-t="games" aria-selected="true">Games</button><button role="tab" data-t="teams" aria-selected="false">Teams</button><button role="tab" data-t="table" aria-selected="false">Tables</button><button role="tab" data-t="players" aria-selected="false">Players</button><button role="tab" data-t="news" aria-selected="false">News</button></nav>
 <main id="view"></main>
 
 <style>
@@ -357,7 +369,7 @@ const meSide=g=>isMe(g,g.home)?g.home:g.away,opSide=g=>isMe(g,g.home)?g.away:g.h
 const isOpen=(k,d)=>k in OPEN?OPEN[k]:d;
 const det=(k,sum,body,def,cls)=>{const o=isOpen(k,def);return`<details class="${cls||'sx'}" data-k="${esc(k)}"${o?' open':''}><summary>${sum}</summary><div class="db">${o?(typeof body==='function'?body():body):''}</div></details>`};
 const seg=(name,cur,opts)=>`<div class="seg" role="tablist">${opts.map(([v,l])=>`<button data-seg="${name}" data-v="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
-let gseg=LS.get('hd_gseg','res'),tseg=LS.get('hd_tseg','my');
+let gseg=LS.get('hd_gseg','res'),tseg=LS.get('hd_tseg','my'),pseg=LS.get('hd_pseg','NBA');
 const moreBtn=(k,n,txt)=>`<button class="more" data-more="${esc(k)}">${esc(txt||'Show all')} (${n})</button>`;
 const listMore=(k,arr,n,fn)=>{const all=MORE.has(k)||arr.length<=n+2;return arr.slice(0,all?arr.length:n).map(fn).join('')+(all?'':moreBtn(k,arr.length))};
 
@@ -432,9 +444,15 @@ function vGames(){if(!isTeam())return gamesAll();const all=games(),now=Date.now(
  const up=all.filter(g=>g.state!=='post'&&!isPend(g)&&g.t>now-4*36e5).sort((a,b)=>a.t-b.t);
  const done=all.filter(g=>g.state==='post'||isPend(g)).sort((a,b)=>b.t-a.t);
  const noUp=`<div class="empty">${teamsOn().every(t=>!t.espn&&t.labels.some(lb=>CH[lb]))?'Season over – the new schedule is not out yet.':'No scheduled games in the data (off-season, or source not loaded yet).'}</div>`;
- return boardTeam()+det('g:up',`Schedule <span class="cnt">${up.length}</span>`,()=>up.length?listMore('up:'+pick,up,5,gRow):noUp,false)+det('g:res',`Results <span class="cnt">${done.length}</span>`,()=>done.length?listMore('res:'+pick,done,5,gRow):'<div class="empty">No results yet.</div>',false)}
+ return boardTeam()+rosterHtml(pick)+det('g:up',`Schedule <span class="cnt">${up.length}</span>`,()=>up.length?listMore('up:'+pick,up,5,gRow):noUp,false)+det('g:res',`Results <span class="cnt">${done.length}</span>`,()=>done.length?listMore('res:'+pick,done,5,gRow):'<div class="empty">No results yet.</div>',false)}
+/* national team squads with home clubs */
+function rosterHtml(k){const r=H.rosters?.[k];if(!r)return'';let d;try{d=R['sq_'+k]}catch(e){}
+ const ids=new Set((H.players||[]).map(p=>+p.s365)),fb=r.clubs||{};
+ if(!d?.players?.length)return det('ro:'+k,'Squad',()=>'<div class="empty">Squad not loaded yet (365Scores).</div>',false);
+ const row=p=>{const c=p.club||fb[p.name];return`<div class="rr"><b>${esc(p.name)}${ids.has(+p.id)?'<span class="st">STATS</span>':''}</b><span>${c?esc(c)+(p.club?'':' <em>(manual)</em>'):'–'}</span></div>`};
+ return det('ro:'+k,`Squad <span class="cnt">${d.players.length}</span>`,()=>d.players.map(row).join('')+`<div class="chl" style="margin-top:8px">${d.coach?'Coach: '+esc(d.coach)+' · ':''}Source: 365Scores, updates automatically</div>`,isTeam())}
 function vTeams(){const g=curGrp();const on=isTeam()?TEAMS.filter(t=>t.grp===g):teamsOn();const grps=[...new Set(on.map(t=>t.grp))];
- return grps.map(x=>{const ts=on.filter(t=>t.grp===x);return det('o:'+x,`${esc(x)} <span class="cnt">${ts.length} team${ts.length>1?'s':''}</span>`,()=>ts.map(teamLine).join(''),true)}).join('')||'<div class="empty">No teams.</div>'}
+ return (isTeam()?rosterHtml(pick):'')+grps.map(x=>{const ts=on.filter(t=>t.grp===x);return det('o:'+x,`${esc(x)} <span class="cnt">${ts.length} team${ts.length>1?'s':''}</span>`,()=>ts.map(teamLine).join('')+(isTeam()?'':ts.map(t=>rosterHtml(t.k)).join('')),true)}).join('')||'<div class="empty">No teams.</div>'}
 /* generic table: grps=[{name,rows}], cols=[[header, row=>value]] */
 function tableHtml(k,grps,cols,mineTeams,lb){let h='';
  grps.forEach((g,gi)=>{const gk=k+':'+gi;
@@ -467,16 +485,48 @@ function vAllLeagues(){const Ls=H.leagues||[];const regs=[...new Set(Ls.map(l=>l
   const ch=l.champ?`<span class="ch">🏆 ${esc(l.champ)} ’${esc(String(l.champYear||'').slice(2))}</span>`:'';
   const sum=`<span>${esc(l.name)}</span><span class="sps">${mineChips(d.grps)}${ch}</span>`;
   return det('lg:'+l.id,sum,()=>(l.champ?`<div class="chl">🏆 Reigning champion: <b>${esc(l.champ)}</b> (${esc(l.champYear)})</div>`:'')+(d.grps.length?tableHtml('lg:'+l.id,d.grps,d.cols,TEAMS):d.none?'<div class="empty">No free data source for this league – champion only.</div>':'<div class="empty">Table not loaded yet (next data run).</div>'),false)}).join('')).join('')}
+/* ---------- Players: German players abroad (365Scores athlete data) ---------- */
+const PSTAT=['Pts','Reb','Ast','Min'],PSTAT2=['FG','3PT','FT','Stl','Blk','TO','+/-'];
+function pGame(p,g){const home=g.team===g.home.id,me=home?g.home:g.away,op=home?g.away:g.home;
+ const fin=g.status===4&&me.score>=0&&op.score>=0;const w=fin?me.score>op.score:null;
+ const t=Date.parse(g.start);
+ return{t,fin,w,me,op,home,line:`${esc(fD(t))} · ${fin?`<i class="${w?'W':'L'}">${w?'W':'L'}</i> ${esc(me.score)}–${esc(op.score)} `:''}${home?'vs':'@'} ${L(L365(op.id,op.iv),op.name,16)}${esc(op.name)}${g.comp?` <span class="cnt">${esc(g.comp)}</span>`:''}`}}
+function pCard(pl){const d=R['ath_'+pl.s365];
+ if(!d)return`<div class="pc"><div class="ph">${L('',pl.name,36)}<span class="pn"><b>${esc(pl.name)}</b><small>not loaded yet</small></span></div></div>`;
+ const gs=(d.games||[]).filter(g=>g.status===4||g.played).sort((a,b)=>Date.parse(b.start)-Date.parse(a.start));
+ const last=gs.find(g=>g.played)||gs[0];const club=pl.club365?{id:pl.club365.id,iv:null,name:pl.club365.name}:d.clubId>0?{id:d.clubId,iv:d.clubIv,name:d.club}:null;
+ let h=`<div class="pc"><div class="ph">${L(club?L365(club.id,club.iv):'',club?.name||pl.name,36)}<span class="pn"><b>${esc(pl.name)}</b><small>${esc(club?.name||'no club')}${d.pos?' · '+esc(d.pos):''}</small></span><span class="sp" style="--c:var(--card2)">${esc(pl.league)}</span></div>`;
+ if(pl.club365){const cg=(R['s365_clubres_'+pl.club365.id]?.games||[]).filter(g=>g.statusGroup===4).sort((a,b)=>Date.parse(b.startTime)-Date.parse(a.startTime))[0];
+  if(cg){const y=pGame(pl,{start:cg.startTime,comp:cg.competitionDisplayName,status:4,team:pl.club365.id,home:{id:cg.homeCompetitor.id,name:cg.homeCompetitor.name,score:cg.homeCompetitor.score,iv:cg.homeCompetitor.imageVersion},away:{id:cg.awayCompetitor.id,name:cg.awayCompetitor.name,score:cg.awayCompetitor.score,iv:cg.awayCompetitor.imageVersion}});
+   h+=`<div class="sec" style="opacity:.75;padding:10px 0 0">Club · last game</div><div class="pg" style="margin-top:4px">${y.line}</div><div class="ps2" style="margin-top:0">No individual EuroLeague Women stats in the data source.</div>`}
+  else h+=`<div class="ps2">Club results not loaded yet.</div>`;
+  h+=`<div class="sec" style="opacity:.75;padding:12px 0 0">Last game with stats (national team / WNBA)</div>`}
+ if(!last)return h+`<div class="none">No recent games in the data.</div></div>`;
+ const x=pGame(pl,last);
+ h+=`<div class="pg">${x.line}</div>`;
+ if(last.played&&Object.keys(last.stats||{}).length){const st=last.stats;
+  h+=`<div class="ps">${PSTAT.map(k=>`<span><b>${esc(st[k]??'–')}</b>${k}</span>`).join('')}</div><div class="ps2">${PSTAT2.filter(k=>st[k]!=null).map(k=>`${k} <b>${esc(st[k])}</b>`).join(' · ')}</div>`}
+ else h+=`<div class="ps2">${last.dnp?'Did not play: '+esc(last.dnp):'No stats for this game'}</div>`;
+ const more=gs.filter(g=>g!==last).slice(0,4);
+ if(more.length)h+=det('pl:'+pl.s365,`Previous games <span class="cnt">${more.length}</span>`,()=>more.map(g=>{const y=pGame(pl,g),st=g.stats||{};return`<div class="pr"><div>${y.line}</div><small>${g.played?PSTAT.map(k=>`${esc(st[k]??'–')} ${k}`).join(' · '):g.dnp?'DNP: '+esc(g.dnp):'did not play'}</small></div>`}).join(''),false,'sx in');
+ return h+'</div>'}
+function vPlayers(){const P=H.players||[];const lgs=[...new Set(P.map(p=>p.league))];if(!lgs.includes(pseg))pseg=lgs[0];
+ const lastT=pl=>{const d=R['ath_'+pl.s365];const g=(d?.games||[]).filter(g=>g.played).map(g=>Date.parse(g.start));return g.length?Math.max(...g):0};
+ const list=P.filter(p=>p.league===pseg).sort((a,b)=>lastT(b)-lastT(a));
+ const nw=(H.news?._players||[]);
+ return seg('p',pseg,lgs.map(l=>[l,l.replace(' / Women','').replace('EuroLeague Women','EL Women').replace('EuroLeague','EuroL.')]))+(list.map(pCard).join('')||'<div class="empty">No players.</div>')+
+  `<div class="rh">German players · news</div>`+(nw.length?listMore('news:_players',nw,6,n=>`<a class="n" href="${href(n.u)}" target="_blank" rel="noopener"><span><div>${esc(n.h)}</div><small>${esc(n.s)} · ${esc(n.t?rel(n.t):'')}</small></span></a>`):'<div class="empty">No news loaded yet.</div>')+
+  `<div class="chl" style="margin-top:12px">Players from BBL teams are not listed. Data: 365Scores (last games incl. all competitions).</div>`}
 function vTable(){return seg('t',tseg,[['my','My leagues'],['all','All leagues']])+(tseg==='all'?vAllLeagues():vMyTables())}
 function vNews(){const it=teamsOn().flatMap(t=>(H.news?.[t.k]||[]).map(n=>({...n,team:t.k}))).sort((a,b)=>b.t-a.t).slice(0,40);
  return it.length?listMore('news:'+pick,it,8,n=>{const t=TEAMS.find(t=>t.k===n.team);return`<a class="n" href="${href(n.u)}" target="_blank" rel="noopener">${L(tLogo(t),t.name,34)}<span><div>${esc(n.h)}</div><small>${esc(t.short)} · ${esc(n.s)} · ${esc(n.t?rel(n.t):'')}</small></span></a>`}):'<div class="empty">No news loaded yet.</div>'}
 function render(){
  if(!H){$('#stat').textContent='No data yet – the first GitHub run may still be in progress.';return}
  if(pick!=='all'&&!isTeam()&&!TEAMS.some(t=>'grp:'+t.grp===pick))pick='all';
- chips();banner();
+ chips();banner();$('#chips').style.display=view==='players'?'none':'';if(view==='players')$('#banner').className='';
  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===view));
  const errs=[...new Set(Object.values(H.err||{}).filter(Boolean))];
- $('#view').innerHTML=(view==='games'?vGames():view==='teams'?vTeams():view==='table'?vTable():vNews())+(errs.length?det('issues',`Source issues <span class="cnt">${errs.length}</span>`,errs.map(e=>`<div class="err">${esc(e)}</div>`).join(''),false,'sx warn'):'');
+ $('#view').innerHTML=(view==='games'?vGames():view==='teams'?vTeams():view==='table'?vTable():view==='players'?vPlayers():vNews())+(errs.length?det('issues',`Source issues <span class="cnt">${errs.length}</span>`,errs.map(e=>`<div class="err">${esc(e)}</div>`).join(''),false,'sx warn'):'');
  const age=Date.now()-(H.updated||0);
  $('#stat').textContent=`Updated ${fT(H.updated)}${age>2*36e5?' – over 2 h ago, check the GitHub Action':''} · ESPN · 365Scores · 2basketballbundesliga.de · Google News`}
 
@@ -491,7 +541,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.da
 document.addEventListener('click',e=>{
  const s=e.target.closest('summary');if(s){const d=s.parentElement;if(d.dataset.k){e.preventDefault();OPEN[d.dataset.k]=!d.open;
   for(const k of Object.keys(OPEN))if(/^b:[ru]:/.test(k)&&Date.now()-Date.parse(k.slice(4))>8*864e5)delete OPEN[k];LS.set('hd_open',OPEN);render()}return}
- const sg=e.target.closest('[data-seg]');if(sg){if(sg.dataset.seg==='g'){gseg=sg.dataset.v;LS.set('hd_gseg',gseg)}else{tseg=sg.dataset.v;LS.set('hd_tseg',tseg)}render();return}
+ const sg=e.target.closest('[data-seg]');if(sg){if(sg.dataset.seg==='g'){gseg=sg.dataset.v;LS.set('hd_gseg',gseg)}else if(sg.dataset.seg==='p'){pseg=sg.dataset.v;LS.set('hd_pseg',pseg)}else{tseg=sg.dataset.v;LS.set('hd_tseg',tseg)}render();return}
  const m=e.target.closest('[data-more]');if(m){MORE.add(m.dataset.more);render();return}
  const tl=e.target.closest('.tl');if(tl){setPick(tl.dataset.k);window.scrollTo({top:0,behavior:'smooth'})}});
 $('#rf').onclick=()=>{$('#stat').textContent='Loading…';loadData()};

@@ -347,8 +347,69 @@ for feed in sorted({t["fd"]["feed"] for t in teams if t.get("fd")} | {l["feed"] 
     if due(k, 25 * 60e3):
         attempt(k, f"fixturedownload {feed}", lambda feed=feed: fd_feed(feed))
 
+# ---------- Spieler (365Scores Athleten: letzte Spiele mit Statistik) ----------
+def athlete(pid):
+    j = json.loads(get(f"{B365}athletes/?{Q365}&athletes={pid}&fullDetails=true"))
+    a = (j.get("athletes") or [{}])[0]
+    comps = {c["id"]: c for c in j.get("competitors") or []}
+    lm = a.get("lastMatches") or {}
+    head = {h.get("type"): h.get("title") for h in lm.get("headers") or []}
+    games = []
+    for e in (lm.get("games") or [])[:6]:
+        g = e.get("game") or {}
+        side = lambda c: {"id": (c or {}).get("id"), "name": (c or {}).get("name"), "score": (c or {}).get("score"),
+                          "iv": (c or {}).get("imageVersion")}
+        games.append({"id": g.get("id"), "start": g.get("startTime"), "comp": g.get("competitionDisplayName"),
+                      "status": g.get("statusGroup"), "home": side(g.get("homeCompetitor")),
+                      "away": side(g.get("awayCompetitor")), "team": e.get("relatedCompetitor"),
+                      "played": e.get("played"), "dnp": e.get("didNotPlayReason"),
+                      "stats": {head.get(s.get("type"), str(s.get("type"))): s.get("value")
+                                for s in e.get("athleteStats") or []}})
+    club = comps.get(a.get("clubId")) or {}
+    return json.dumps({"id": a.get("id"), "name": a.get("name"), "clubId": a.get("clubId"),
+                       "club": club.get("name"), "clubIv": club.get("imageVersion"),
+                       "pos": (a.get("position") or {}).get("shortName"), "games": games}, ensure_ascii=False)
+
+
+for pl in cfg.get("players", []):
+    k = f"ath:{pl['s365']}"
+    if due(k, 55 * 60e3):
+        attempt(k, f"Spieler {pl['name']}", lambda pid=pl["s365"]: athlete(pid))
+for cid in sorted({int(pl["club365"]["id"]) for pl in cfg.get("players", []) if pl.get("club365")}):
+    k = f"s365:clubres:{cid}"
+    if due(k, 55 * 60e3):  # Vereinsergebnisse (EuroLeague Women ohne Einzelstatistik)
+        attempt(k, f"365Scores Vereinsergebnisse {cid}",
+                lambda cid=cid: get(f"{B365}games/results/?{Q365}&competitors={cid}"))
+
+def squad(cid):
+    """Nationalkader aus 365Scores: Spieler + aktueller Verein (clubId -> competitors)."""
+    j = json.loads(get(f"{B365}squads/?{Q365}&competitors={cid}"))
+    sq = (j.get("squads") or [{}])[0]
+    staff = {p.get("id") for p in sq.get("positions") or [] if p.get("isStaff")}
+    comps = {c["id"]: c for c in j.get("competitors") or []}
+    out, coach = [], None
+    for a in sq.get("athletes") or []:
+        pos = a.get("position") or {}
+        if pos.get("id") in staff:
+            if (a.get("formationPosition") or {}).get("name") == "Coach":
+                coach = a.get("name")
+            continue
+        c = comps.get(a.get("clubId")) or {}
+        out.append({"id": a.get("id"), "name": a.get("name"), "pos": pos.get("shortName"),
+                    "club": c.get("name"), "clubId": c.get("id"), "clubIv": c.get("imageVersion")})
+    out.sort(key=lambda x: (x["name"] or "").split(" ")[-1])
+    return json.dumps({"players": out, "coach": coach}, ensure_ascii=False)
+
+
+for rk in cfg.get("rosters", {}):
+    t = next((t for t in teams if t["key"] == rk and t.get("s365")), None)
+    k = f"sq:{rk}"
+    if t and due(k, 6 * 3600e3):
+        attempt(k, f"365Scores Kader {t['short']}", lambda cid=t["s365"]: squad(cid))
+
 # ---------- News ueber Google News RSS ----------
-for t in teams:
+_pn = cfg.get("playerNews")
+for t in teams + ([{"key": "_players", "short": "Spieler", "news": _pn["query"], "lang": _pn.get("lang", "de-DE")}] if _pn else []):
     k = f"news:{t['key']}"
     if not due(k, 45 * 60e3):
         continue
@@ -406,6 +467,15 @@ for key, text in raw.items():
             c = r.get("competitor")
             if c:
                 urls.add(logo365(c.get("id"), c.get("imageVersion")))
+for key, text in raw.items():
+    if key.startswith("ath_"):
+        try:
+            for g in json.loads(text).get("games") or []:
+                for c in (g.get("home"), g.get("away")):
+                    if c and c.get("id"):
+                        urls.add(logo365(c["id"], c.get("iv")))
+        except Exception:
+            pass
 for t in teams:
     if str(t.get("logo", "")).startswith("https://"):
         urls.add(t["logo"])
@@ -511,7 +581,7 @@ raw = {k: slim(k, v) for k, v in raw.items()}
 
 # ---------- Ausgabe ----------
 S["updated"] = now_ms()
-pub = {"updated": S["updated"], "teams": teams, "competitions": comp_names, "leagues": leagues,
+pub = {"updated": S["updated"], "teams": teams, "competitions": comp_names, "leagues": leagues, "players": cfg.get("players", []), "rosters": cfg.get("rosters", {}),
        "logoOverride": cfg.get("logoOverride", {}), "news": S["news"], "err": S["err"],
        "logos": S["logos"], "colors": S["colors"]}
 parts = ["window.HOOPS=", json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), ";\nwindow.HOOPS_RAW={"]
