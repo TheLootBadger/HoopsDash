@@ -205,10 +205,28 @@ def bbl2_table(b):
     return json.dumps({"label": b["label"], "rows": rows}, ensure_ascii=False)
 
 
+def bbl2_live():
+    """Live-Ticker der 2. Liga (aktueller Spieltag): Viertel 'q' (Q0 = nicht begonnen, E = Ende) und Punkte."""
+    data = json.loads(get("https://www.2basketballbundesliga.de/gamesLive.jsn", HTML_HEADERS))
+    out = []
+    for g in data if isinstance(data, list) else []:
+        try:
+            local = datetime.strptime(f"{g.get('d')} {g.get('s')}", "%d.%m.%Y %H:%M").replace(tzinfo=BERLIN)
+        except Exception:
+            continue
+        num = lambda v: int(v) if str(v).isdigit() else None
+        out.append({"t": int(local.timestamp() * 1000), "home": g.get("c1", ""), "away": g.get("c2", ""),
+                    "q": g.get("q", ""), "hs": num(g.get("p1")), "as": num(g.get("p2"))})
+    return json.dumps({"games": out}, ensure_ascii=False)
+
+
+if any(t.get("bbl2") for t in teams) and due("bbl2:live", 10 * 60e3):
+    attempt("bbl2:live", "ProB Live-Ticker", bbl2_live)
+
 for t in [t for t in teams if t.get("bbl2")]:
     b = t["bbl2"]
     k = f"bbl2:games:{t['key']}"
-    if due(k, 60 * 60e3):
+    if due(k, 25 * 60e3):  # jeder Lauf (Cron alle 30 min)
         attempt(k, f"{b['label']} Spielplan", lambda b=b: bbl2_games(b))
     k = f"bbl2:table:{t['key']}"
     if due(k, 60 * 60e3):
